@@ -1,0 +1,43 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: jobportal-backend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./backend/.env
+    # Uncomment if you add a database container later
+    # depends_on:
+    #   - db
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: jobportal-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    # Add any needed environment variables for API proxying here
+
+  chatbot:
+    # Use Windows short name for folder with spaces
+    build:
+      context: "./Ai~1"
+      dockerfile: Dockerfile
+    image: jobportal-chatbot
+    ports:
+      - "8000:8000"
+    env_file:
+      - "./Ai~1/.env"
+    # Uncomment if the chatbot needs the backend
+    # depends_on:
+    #   - backend
+
+    # Optional: define a shared network (Docker Compose creates one by default)
+    # networks:
+    #   default:
+    #     driver: bridge
